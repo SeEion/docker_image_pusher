@@ -210,6 +210,8 @@
 #--platform=linux/arm64 kubeedge/iptables-manager:v1.23.1
 #--platform=linux/arm64 dragonflyoss/client:v1.5.9
 #--platform=linux/arm64 registry.k8s.io/pause:3.6
-nginx:1.31.10
-tomcat:8.5.100-jdk8
-tomcat:9.0.124-jdk8
+#nginx:1.31.10
+#tomcat:8.5.100-jdk8
+#tomcat:9.0.124-jdk8
+--platform=linux/arm64 traefik:v3.8.0
+
