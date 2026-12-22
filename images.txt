@@ -214,6 +214,13 @@
 #tomcat:8.5.100-jdk8
 #tomcat:9.0.124-jdk8
 #--platform=linux/arm64 traefik:v3.8.0
-nginx:1.31.11
---platform=linux/arm64 nginx:1.31.11
-
+#nginx:1.31.11
+#--platform=linux/arm64 nginx:1.31.11
+docker.io/projecthami/hami:v2.11.0
+registry.cn-hangzhou.aliyuncs.com/google_containers/kube-scheduler:v1.32.13
+registry.cn-hangzhou.aliyuncs.com/google_containers/kube-webhook-certgen:v1.6.9
+docker.io/projecthami/mock-device-plugin:1.0.1
+--platform=linux/arm64 docker.io/projecthami/hami:v2.11.0
+--platform=linux/arm64 registry.cn-hangzhou.aliyuncs.com/google_containers/kube-scheduler:v1.32.13
+--platform=linux/arm64 registry.cn-hangzhou.aliyuncs.com/google_containers/kube-webhook-certgen:v1.6.9
+--platform=linux/arm64 docker.io/projecthami/mock-device-plugin:1.0.1
