@@ -25,22 +25,30 @@ jobs:
         df -hT
         echo "=============================================================================="
 
-    # 增加可用磁盘空间
+# 增加可用磁盘空间
     - name: Maximize build space
       uses: easimon/maximize-build-space@master
       with:
-
-        root-reserve-mb: 4096
+        # 改为 10240 (10G)，保证根目录 / 留有足够给 runner 日志和临时文件的可用空间
+        root-reserve-mb: 10240
         swap-size-mb: 128
         remove-dotnet: 'true'
         remove-haskell: 'true'
-        # 如果空间还是不够用，可以把以下开启，清理出更多空间
+        # 如果单镜像特别大，可以把下面两行也取消注释
         # remove-android: 'true'
         # remove-codeql: 'true'
         build-mount-path: '/var/lib/docker/'
 
+    # 关键修改：关闭 Docker 29 默认的 containerd 存储驱动，切回 overlay2 才能使用上面的 80G+ /var/lib/docker
     - name: Restart docker
-      run: sudo service docker restart
+      run: |
+        if [ -f /etc/docker/daemon.json ]; then
+          sudo jq '.features["containerd-snapshotter"] = false' /etc/docker/daemon.json | sudo tee /etc/docker/daemon.json.tmp >/dev/null && sudo mv /etc/docker/daemon.json.tmp /etc/docker/daemon.json
+        else
+          echo '{"features":{"containerd-snapshotter":false}}' | sudo tee /etc/docker/daemon.json
+        fi
+        sudo systemctl restart docker
+        docker info -f '{{ .Driver }}'
 
     - name: Free up disk space complete
       run: |
