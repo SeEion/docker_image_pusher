@@ -6,5 +6,6 @@
 #--platform=linux/arm64 registry.cn-hangzhou.aliyuncs.com/google_containers/kube-scheduler:v1.32.13
 #--platform=linux/arm64 registry.cn-hangzhou.aliyuncs.com/google_containers/kube-webhook-certgen:v1.6.9
 #--platform=linux/arm64 docker.io/projecthami/mock-device-plugin:1.0.1
-projecthami/ascend-device-plugin:v1.5.0
---platform=linux/arm64 projecthami/ascend-device-plugin:v1.5.0
+#projecthami/ascend-device-plugin:v1.5.0
+#--platform=linux/arm64 projecthami/ascend-device-plugin:v1.5.0
+--platform=linux/arm64 postgres:10.23
