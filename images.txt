@@ -8,4 +8,4 @@
 #--platform=linux/arm64 docker.io/projecthami/mock-device-plugin:1.0.1
 #projecthami/ascend-device-plugin:v1.5.0
 #--platform=linux/arm64 projecthami/ascend-device-plugin:v1.5.0
---platform=linux/arm64 postgres:10.23
+--platform=linux/arm64 postgres:10.23-alpine3.16
